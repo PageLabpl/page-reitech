@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REI TECH — Sua loja virtual, pronta pra vender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-2:#F2F5FC;
+    --ink:#0B1220;
+    --ink-soft:#525B6B;
+    --green:#155DFC;
+    --green-bright:#17C9F2;
+    --grad: linear-gradient(135deg, var(--green-bright), var(--green));
+    --line:#D7DEEA;
+    --whatsapp:#25D366;
+    --page-bg:#E7EDFA;
+    --radius:6px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--page-bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding: 40px 16px 80px;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  /* ===== TICKET WRAPPER ===== */
+  .ticket-outer{
+    max-width: 860px;
+    margin: 0 auto;
+    filter: drop-shadow(0 30px 50px rgba(11,18,32,0.16));
+  }
+
+  .perf{
+    height:16px;
+    background-image: radial-gradient(circle at 12px 8px, var(--page-bg) 7px, transparent 7.5px);
+    background-size: 24px 16px;
+    background-repeat: repeat-x;
+  }
+  .perf.top{ margin-bottom:-1px; }
+  .perf.bottom{ margin-top:-1px; transform: scaleY(-1); }
+
+  .ticket{
+    background: var(--paper);
+    padding: 0 6vw;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 28px 0 20px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+  .brand img{ height:34px; width:auto; display:block; }
+  .brand .dot{ color:var(--green); }
+  .nav-social{
+    display:flex;
+    gap:16px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  .nav-social a{ color:var(--ink-soft); text-decoration:none; }
+  .nav-social a:hover{ color:var(--ink); }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding: 56px 0 40px;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--green);
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--grad);
+    border-radius:50%;
+    display:inline-block;
+  }
+  .hero h1{
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    margin: 0 0 20px;
+  }
+  .hero p{
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 480px;
+    line-height:1.6;
+    margin: 0 0 32px;
+  }
+
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom: 12px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    text-decoration:none;
+    border: 1.5px solid transparent;
+    cursor:pointer;
+    transition: transform 0.15s ease, background 0.15s ease, filter 0.15s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn:focus-visible{ outline: 2px solid var(--green); outline-offset:2px; }
+
+  .btn-primary{
+    background: var(--grad);
+    color: #fff;
+  }
+  .btn-primary:hover{ filter: brightness(1.08); }
+
+  .btn-ghost{
+    background:transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-ghost:hover{ background: var(--ink); color:var(--paper); }
+
+  .btn svg{ width:18px; height:18px; }
+
+  /* ===== VIDEO SECTION (a "linha" da nota) ===== */
+  .line-item{
+    border-top: 1px dashed var(--line);
+    padding: 40px 0;
+  }
+  .line-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:24px;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  .line-head .qty{ color:var(--ink); font-weight:600; }
+
+  .device{
+    background:#0E0E0C;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+  }
+  .device-bar{
+    display:flex;
+    gap:6px;
+    padding: 4px 8px 10px;
+  }
+  .device-bar span{
+    width:9px; height:9px; border-radius:50%;
+    background:#3a3a34;
+  }
+  .device video, .device .video-fallback{
+    width:100%;
+    display:block;
+    border-radius: 6px;
+    aspect-ratio: 16/9;
+    background:#000;
+  }
+  .video-fallback{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#8a8a80;
+    font-size:0.82rem;
+    text-align:center;
+    gap:10px;
+    padding: 20px;
+  }
+  .play-ring{
+    width:56px; height:56px;
+    border-radius:50%;
+    border:1.5px solid #4a4a44;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .video-note{
+    font-size:0.72rem;
+    color: var(--ink-soft);
+    margin-top:12px;
+  }
+
+  /* ===== ITEMS (features como itens de cupom) ===== */
+  .items{ }
+  .item-row{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+    align-items:start;
+  }
+  .item-row:last-child{ border-bottom:none; }
+  .item-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    margin-bottom:4px;
+  }
+  .item-desc{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+    max-width: 480px;
+  }
+  .item-status{
+    font-size:0.72rem;
+    font-weight:600;
+    background: var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color: transparent;
+    white-space:nowrap;
+    text-align:right;
+  }
+
+  /* ===== COMO FUNCIONA (numeração justificada: é sequência real) ===== */
+  .steps{
+    display:grid;
+    gap: 22px;
+    margin-top: 24px;
+  }
+  .step{
+    display:grid;
+    grid-template-columns: 40px 1fr;
+    gap:16px;
+  }
+  .step-num{
+    font-family:'IBM Plex Mono', monospace;
+    background: var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color: transparent;
+    font-weight:600;
+    font-size:0.85rem;
+    padding-top:2px;
+  }
+  .step-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .step-desc{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* ===== TOTAL / CTA FINAL ===== */
+  .total-box{
+    border-top: 2px solid var(--ink);
+    padding-top: 24px;
+    margin-top: 12px;
+  }
+  .total-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.3rem;
+    font-weight:700;
+    margin-bottom: 24px;
+  }
+  .total-row .val{
+    background: var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .total-sub{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin-top:-16px;
+    margin-bottom:24px;
+  }
+
+  /* ===== FOOTER / BARCODE ===== */
+  .footer{
+    padding: 32px 0 40px;
+    text-align:center;
+  }
+  .barcode{
+    height: 44px;
+    margin: 0 auto 16px;
+    max-width: 260px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0px, var(--ink) 2px,
+      transparent 2px, transparent 4px,
+      var(--ink) 4px, var(--ink) 5px,
+      transparent 5px, transparent 9px,
+      var(--ink) 9px, var(--ink) 12px,
+      transparent 12px, transparent 14px
+    );
+  }
+  .footer-text{
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+  .footer-links{
+    margin-top:14px;
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    font-size:0.78rem;
+  }
+  .footer-links a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
+  .footer-links a:hover{ border-color: var(--ink); }
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .float-wa{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    width:56px; height:56px;
+    background:var(--whatsapp);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 10px 24px -6px rgba(0,0,0,0.5);
+    z-index:50;
+    transition: transform 0.15s ease;
+  }
+  .float-wa:hover{ transform: scale(1.06); }
+  .float-wa svg{ width:28px; height:28px; }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  @media (max-width:640px){
+    .ticket{ padding: 0 6vw; }
+    .hero h1{ font-size:2rem; }
+    .nav-social{ display:none; }
+    .item-row{ grid-template-columns: 1fr; }
+    .item-status{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticket-outer">
+  <div class="perf top"></div>
+  <div class="ticket">
+
+    <!-- NAV -->
+    <div class="nav">
+      <div class="brand display"><img src="logo.png" alt="REI TECH"> REI<span class="dot">·</span>TECH</div>
+      <div class="nav-social mono">
+        <a href="https://instagram.com/reitech_of" target="_blank" rel="noopener">@reitech_of</a>
+        <a href="https://tiktok.com/@reitech_of" target="_blank" rel="noopener">tiktok</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow mono reveal">loja virtual sob medida</div>
+      <h1 class="display reveal">Sua loja virtual,<br>pronta pra vender.</h1>
+      <p class="reveal">Catálogo, carrinho, frete calculado, pagamento por PIX e cartão, e um painel completo pra você cuidar do negócio. Tudo funcionando — não é um projeto, é uma loja de verdade.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="https://wa.me/55SEUNUMERO?text=Ol%C3%A1!%20Vi%20a%20REI%20TECH%20e%20quero%20saber%20mais%20sobre%20a%20loja%20virtual." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.16L2 22l5.1-1.53c1.47.8 3.15 1.26 4.94 1.26 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 17.9c-1.6 0-3.09-.44-4.36-1.2l-.31-.18-3.03.91.92-2.95-.2-.32a7.9 7.9 0 0 1-1.24-4.25c0-4.38 3.56-7.94 7.94-7.94s7.94 3.56 7.94 7.94-3.56 7.99-7.66 7.99z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#demo">Ver demonstração ↓</a>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="line-item reveal" id="demo">
+      <div class="line-head mono">
+        <span><span class="qty">01</span> — demonstração</span>
+        <span>00:01:13</span>
+      </div>
+      <div class="device">
+        <div class="device-bar"><span></span><span></span><span></span></div>
+
+        <!-- Vídeo de demonstração da REI TECH -->
+        <video controls poster="demo-poster.jpg" class="mono">
+          <source src="demo.mp4" type="video/mp4">
+        </video>
+
+      </div>
+    </section>
+
+    <!-- ITENS / FEATURES -->
+    <section class="line-item reveal">
+      <div class="line-head mono">
+        <span><span class="qty">02</span> — o que vem incluso</span>
+        <span>4 itens</span>
+      </div>
+      <div class="items">
+        <div class="item-row">
+          <div>
+            <div class="item-name">Pagamento PIX e cartão</div>
+            <div class="item-desc">Integração com Mercado Pago — o cliente paga e você recebe a confirmação na hora.</div>
+          </div>
+          <div class="item-status mono">✓ incluso</div>
+        </div>
+        <div class="item-row">
+          <div>
+            <div class="item-name">Frete calculado automaticamente</div>
+            <div class="item-desc">Integração com Melhor Envio — sem tabela fixa, sem cálculo manual.</div>
+          </div>
+          <div class="item-status mono">✓ incluso</div>
+        </div>
+        <div class="item-row">
+          <div>
+            <div class="item-name">Painel de controle completo</div>
+            <div class="item-desc">Pedidos, estoque, produtos e clientes — tudo em um só lugar, sem depender de ninguém.</div>
+          </div>
+          <div class="item-status mono">✓ incluso</div>
+        </div>
+        <div class="item-row">
+          <div>
+            <div class="item-name">Confirmação e rastreio automático</div>
+            <div class="item-desc">O cliente recebe e-mail de confirmação e acompanha o pedido sem precisar te chamar.</div>
+          </div>
+          <div class="item-status mono">✓ incluso</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="line-item reveal">
+      <div class="line-head mono">
+        <span><span class="qty">03</span> — como funciona</span>
+        <span>3 etapas</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num mono">01</div>
+          <div>
+            <div class="step-title">Conversa rápida</div>
+            <div class="step-desc">Você me conta o que vende e como quer sua loja.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num mono">02</div>
+          <div>
+            <div class="step-title">Montagem e configuração</div>
+            <div class="step-desc">Eu configuro pagamento, frete e o visual da sua loja.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num mono">03</div>
+          <div>
+            <div class="step-title">Loja no ar</div>
+            <div class="step-desc">Você recebe o acesso ao painel e já pode começar a vender.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOTAL / CTA FINAL -->
+    <section class="line-item reveal">
+      <div class="total-box">
+        <div class="total-row">
+          <span>Sua loja, pronta pra vender</span>
+          <span class="val mono">→</span>
+        </div>
+        <div class="total-sub">Fale comigo e receba uma proposta sob medida pro seu negócio.</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/5568992186548?text=Ol%C3%A1!%20Quero%20uma%20loja%20virtual%20com%20a%20REI%20TECH." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.16L2 22l5.1-1.53c1.47.8 3.15 1.26 4.94 1.26 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 17.9c-1.6 0-3.09-.44-4.36-1.2l-.31-.18-3.03.91.92-2.95-.2-.32a7.9 7.9 0 0 1-1.24-4.25c0-4.38 3.56-7.94 7.94-7.94s7.94 3.56 7.94 7.94-3.56 7.99-7.66 7.99z"/></svg>
+            Quero minha loja
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <img src="logo.png" alt="REI TECH" style="height:40px; width:auto; margin-bottom:16px;">
+      <div class="barcode"></div>
+      <div class="footer-text mono">REI TECH · LOJAS VIRTUAIS SOB MEDIDA</div>
+      <div class="footer-links">
+        <a href="https://instagram.com/reitech_of" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@reitech_of" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="perf bottom"></div>
+</div>
+
+<a class="float-wa" href="https://wa.me/55SEUNUMERO?text=Ol%C3%A1!%20Vi%20a%20REI%20TECH%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.16L2 22l5.1-1.53c1.47.8 3.15 1.26 4.94 1.26 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 17.9c-1.6 0-3.09-.44-4.36-1.2l-.31-.18-3.03.91.92-2.95-.2-.32a7.9 7.9 0 0 1-1.24-4.25c0-4.38 3.56-7.94 7.94-7.94s7.94 3.56 7.94 7.94-3.56 7.99-7.66 7.99z"/></svg>
+</a>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  items.forEach(i => io.observe(i));
+</script>
+
+</body>
+</html>
